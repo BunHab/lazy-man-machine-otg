@@ -1,0 +1,23 @@
+#!/bin/bash
+# nosleep4u [on|off|status]
+set -uo pipefail
+
+PMSET=/usr/bin/pmset
+
+case "${1:-on}" in
+    on)
+        sudo -n "$PMSET" -a disablesleep 1 || { echo "sudo failed, run ./nosleep4u.sh first" >&2; exit 1; }
+        echo "sleep disabled"
+        ;;
+    off)
+        sudo -n "$PMSET" -a disablesleep 0 || { echo "sudo failed, run ./nosleep4u.sh first" >&2; exit 1; }
+        echo "sleep allowed"
+        ;;
+    status)
+        "$PMSET" -g | grep SleepDisabled
+        ;;
+    *)
+        echo "usage: nosleep4u [on|off|status]" >&2
+        exit 2
+        ;;
+esac
