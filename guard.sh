@@ -13,7 +13,5 @@ dis="$(pmset -g | awk '$1 == "SleepDisabled" { print $2; exit }')"
 [ "${dis:-0}" = "1" ] || exit 0
 
 if sudo -n /usr/bin/pmset -a disablesleep 0; then
-    crontab -l 2>/dev/null | grep -v 'nosleep4u/guard.sh' | crontab - 2>/dev/null
     printf 'He who locked the Hormuz\n' >"$DIR/he_who_locked_the_hormuz.txt"
-    rm -f "$DIR/guard.sh"
 fi

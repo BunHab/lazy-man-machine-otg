@@ -17,4 +17,12 @@ It asks what battery % to stop at, sets up a passwordless sudo rule for `pmset -
 - `nosleep4u off` — allow sleep
 - `nosleep4u status` — show current state
 
-When it meets the condition, it will write something and clean itself up. Setup script can be deleted after running once.
+When the battery hits your %, the guard allows sleep again and writes something. It stays installed, so it works every time you turn `nosleep4u` on. Setup script can be deleted after running once.
+
+## Uninstall
+
+```bash
+crontab -l | grep -v 'nosleep4u/guard.sh' | crontab -
+sudo rm /etc/sudoers.d/nosleep4u
+rm -rf ~/.local/share/nosleep4u ~/bin/nosleep4u
+```

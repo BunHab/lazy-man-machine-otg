@@ -53,5 +53,7 @@ if [ "$INSTALL_CMD" = 1 ]; then
 fi
 
 echo "done. guard checks every minute and sleeps at ${THRESHOLD}%."
-echo "cleanup: 'crontab -r' and 'sudo rm /etc/sudoers.d/nosleep4u'"
+echo "to uninstall later (not a setup step):"
+echo "  crontab -l | grep -v 'nosleep4u/guard.sh' | crontab -"
+echo "  sudo rm /etc/sudoers.d/nosleep4u"
 echo "you can delete this folder now."
